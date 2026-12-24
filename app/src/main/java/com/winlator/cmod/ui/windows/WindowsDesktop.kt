@@ -1,6 +1,8 @@
 package com.winlator.cmod.ui.windows
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.animation.AnimatedVisibility
@@ -113,7 +115,7 @@ private fun AppTile(item: DesktopItem, onAfterClick: () -> Unit = {}) {
 
 @Composable
 fun WindowsDesktopScreen(
-    items: List<DesktopItem>,
+    apps: List<DesktopItem>,
     userName: String = "Winapp",
     onOpenSettings: () -> Unit = {}
 ) {
@@ -139,7 +141,7 @@ fun WindowsDesktopScreen(
                         .fillMaxSize()
                         .padding(start = 8.dp, top = 32.dp, end = 8.dp, bottom = 60.dp)
                 ) {
-                    items(items) { AppTile(it) }
+                    items(apps) { AppTile(it) }
                 }
 
                 // Tap outside to close the Start menu
@@ -180,7 +182,7 @@ fun WindowsDesktopScreen(
                             Spacer(Modifier.height(12.dp))
                             Text("Pinned", color = Color.White, fontSize = 14.sp)
                             Spacer(Modifier.height(4.dp))
-                            val shown = items.filter { it.title.contains(query, ignoreCase = true) }
+                            val shown = apps.filter { it.title.contains(query, ignoreCase = true) }
                             LazyVerticalGrid(
                                 columns = GridCells.Adaptive(76.dp),
                                 modifier = Modifier.heightIn(max = 280.dp)
@@ -225,9 +227,9 @@ fun WindowsDesktopScreen(
                         TaskbarButton(false, { startOpen = true }) {
                             Icon(Icons.Filled.Search, "Search", tint = Color.White)
                         }
-                        items.take(3).forEach { item ->
-                            TaskbarButton(false, item.onClick) {
-                                Icon(item.icon, item.title, tint = Color.White)
+                        apps.take(3).forEach { app ->
+                            TaskbarButton(false, app.onClick) {
+                                Icon(app.icon, app.title, tint = Color.White)
                             }
                         }
                     }
@@ -242,16 +244,36 @@ fun WindowsDesktopScreen(
 }
 
 class WindowsDesktopActivity : ComponentActivity() {
+
+    private fun openScreen(className: String) {
+        try {
+            startActivity(Intent().setClassName(this, className))
+        } catch (e: Exception) {
+            soon("Cannot open")
+        }
+    }
+
+    private fun soon(msg: String = "Coming soon") {
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             WindowsDesktopScreen(
-                items = listOf(
-                    DesktopItem("This PC", Icons.Filled.Computer) {},
-                    DesktopItem("Files", Icons.Filled.FolderOpen) {},
-                    DesktopItem("Games", Icons.Filled.SportsEsports) {},
-                    DesktopItem("Settings", Icons.Filled.Settings) {}
-                )
+                apps = listOf(
+                    DesktopItem("This PC", Icons.Filled.Computer) {
+                        openScreen("com.winlator.cmod.MainActivity")
+                    },
+                    DesktopItem("Files", Icons.Filled.FolderOpen) { soon() },
+                    DesktopItem("Games", Icons.Filled.SportsEsports) { soon() },
+                    DesktopItem("Settings", Icons.Filled.Settings) {
+                        openScreen("com.winlator.cmod.ui.settings.ContainersSettingsActivity")
+                    }
+                ),
+                onOpenSettings = {
+                    openScreen("com.winlator.cmod.ui.settings.ContainersSettingsActivity")
+                }
             )
         }
     }
