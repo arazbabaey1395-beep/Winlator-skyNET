@@ -26,7 +26,7 @@
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
 
     <application
-        android:label="Winlator skyNET"
+        android:label="Winapp"
         android:icon="@mipmap/ic_launcher_sky"
         android:roundIcon="@mipmap/ic_launcher_sky_round"
         android:theme="@style/AppTheme"
@@ -59,8 +59,8 @@
             android:exported="false" />
 
         <activity
-            android:name="com.winlator.cmod.MainActivity"
-            android:theme="@style/AppTheme.Dark"
+            android:name="com.winlator.cmod.ui.windows.WindowsDesktopActivity"
+            android:theme="@style/AppThemeFullscreen.Dark"
             android:screenOrientation="sensor"
             android:exported="true"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation">
@@ -69,6 +69,13 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+
+        <activity
+            android:name="com.winlator.cmod.MainActivity"
+            android:theme="@style/AppTheme.Dark"
+            android:screenOrientation="sensor"
+            android:exported="false"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation" />
 
         <activity android:name="com.winlator.cmod.BigPictureActivity" android:theme="@style/Theme.AppCompat" android:exported="false" />
 
